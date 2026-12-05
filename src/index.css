@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Animated multi-stop gradient background */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-animated-dark {
+  background: linear-gradient(
+    -45deg,
+    #040714,
+    #0f172a,
+    #1e1b4b,
+    #3b0764,
+    #172554,
+    #4c0519
+  );
+  background-size: 350% 350%;
+  animation: gradientShift 18s ease infinite;
+}
+
+.bg-animated-light {
+  background: linear-gradient(
+    -45deg,
+    #eef2ff,
+    #e0e7ff,
+    #f3e8ff,
+    #fce7f3,
+    #dbeafe,
+    #ede9fe
+  );
+  background-size: 350% 350%;
+  animation: gradientShift 18s ease infinite;
+}
+
+/* 3D Floating & Depth Animations */
+@keyframes float3d {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  33% {
+    transform: translate3d(18px, -26px, 30px) rotateX(12deg) rotateY(15deg) rotateZ(6deg);
+  }
+  66% {
+    transform: translate3d(-14px, 16px, -20px) rotateX(-10deg) rotateY(-12deg) rotateZ(-5deg);
+  }
+}
+
+@keyframes floatReverse3d {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(-22px, -30px, 40px) rotateX(-14deg) rotateY(18deg);
+  }
+}
+
+@keyframes orbDrift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(40px, -30px) scale(1.08);
+  }
+  66% {
+    transform: translate(-30px, 25px) scale(0.95);
+  }
+}
+
+@keyframes spinSlow3d {
+  0% {
+    transform: rotateX(62deg) rotateY(15deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(62deg) rotateY(15deg) rotateZ(360deg);
+  }
+}
+
+.animate-float-3d {
+  animation: float3d 12s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-float-reverse-3d {
+  animation: floatReverse3d 15s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-orb-drift {
+  animation: orbDrift 20s ease-in-out infinite;
+}
+
+.animate-spin-3d {
+  animation: spinSlow3d 24s linear infinite;
+  transform-style: preserve-3d;
+}
+
+/* 3D Sphere shading */
+.sphere-3d-purple {
+  background: radial-gradient(circle at 30% 28%, rgba(244, 114, 182, 0.9), rgba(139, 92, 246, 0.75) 45%, rgba(30, 27, 75, 0.95) 85%);
+  box-shadow:
+    inset -10px -12px 24px rgba(10, 5, 30, 0.7),
+    inset 8px 8px 18px rgba(255, 255, 255, 0.35),
+    0 20px 50px rgba(139, 92, 246, 0.35);
+}
+
+.sphere-3d-blue {
+  background: radial-gradient(circle at 32% 28%, rgba(103, 232, 249, 0.9), rgba(59, 130, 246, 0.75) 45%, rgba(15, 23, 42, 0.95) 85%);
+  box-shadow:
+    inset -10px -12px 24px rgba(8, 15, 40, 0.7),
+    inset 8px 8px 18px rgba(255, 255, 255, 0.35),
+    0 20px 50px rgba(56, 189, 248, 0.3);
+}
+
+.sphere-3d-pink {
+  background: radial-gradient(circle at 30% 28%, rgba(251, 207, 232, 0.9), rgba(236, 72, 153, 0.75) 45%, rgba(76, 5, 25, 0.92) 88%);
+  box-shadow:
+    inset -8px -10px 20px rgba(30, 5, 20, 0.65),
+    inset 6px 6px 14px rgba(255, 255, 255, 0.35),
+    0 18px 45px rgba(236, 72, 153, 0.3);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
